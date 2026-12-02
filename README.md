@@ -45,6 +45,29 @@ Token Factory** against an **NVIDIA Nemotron** model, as the rules require.
 
 ---
 
+## Relevance to my capstone project (2027)
+
+My graduation project is a **tracked mobile robot with natural-language interaction**:
+an ESP32-S3 voice pipeline driving servo and wheel actuators, with a cloud LLM
+turning spoken commands into structured actions. This repository is the
+**parameter-tuning half** of that project, and it already answers two of the three
+problems I care about:
+
+| Capstone need | What this repo already provides |
+| --- | --- |
+| Closed-loop speed and heading control | P controller over a wheeled-robot model, with the tracking error measured every step |
+| Deciding *which* actuator parameter to change | An LLM reads the measured error and proposes the next change; the simulator re-runs and the change is **kept only if the numbers improve** |
+| Proving the tuning is not luck | An exhaustive sweep of 125 parameter combinations with no model in the loop, plus a no-model control run |
+
+The rule that every suggestion must survive a measurement is exactly the discipline
+the capstone needs: the physical robot will have the same structure - propose a
+change, run it, keep it only if the odometry error or tracking error actually
+improved. The hardware side (encoders, IMU, servo rail) is what I am building now;
+this repository already validates the control and tuning methodology that sits above it.
+
+
+---
+
 ## Why this project is not a chatbot in front of a simulator
 
 Judges for this kind of track have seen a hundred "LLM + simulation" projects
